@@ -75,7 +75,7 @@ src/
 
 El access token se conserva en memoria y el refresh token en `sessionStorage` para limitar su duración a la pestaña. Si la API no está disponible, se puede reutilizar en esa pestaña el perfil previamente autenticado para registrar ventas locales; el backend sigue siendo responsable de validar identidad y permisos cuando se sincronicen. No hay secretos de servidor dentro del frontend. En producción, publica la aplicación y la API detrás de HTTPS y limita `CORS_ORIGIN` a los dominios autorizados.
 
-La cola local persiste ventas para su sincronización posterior mediante `POST /api/sync/operations`; las ventas y el catálogo en caché se aíslan por comercio y perfil. El backend revalida existencias y pagos: si una venta entra en conflicto o resulta inválida, queda marcada en el dispositivo y se debe revisar antes de eliminarla. IndexedDB y el caché del navegador no sustituyen la base de datos del servidor. El frontend no realiza sincronización silenciosa en segundo plano si el usuario cierra el navegador.
+La cola local persiste ventas para su sincronización posterior mediante `POST /api/sync/operations`; las ventas y el catálogo en caché se aíslan por comercio y perfil. Una clave UUID estable protege los reintentos ante respuestas perdidas y evita duplicar una venta ya confirmada. El backend revalida existencias y pagos: si una venta entra en conflicto o resulta inválida, queda marcada en el dispositivo y se debe revisar antes de eliminarla. IndexedDB y el caché del navegador no sustituyen la base de datos del servidor. El frontend no realiza sincronización silenciosa en segundo plano si el usuario cierra el navegador.
 
 ## Versionamiento
 

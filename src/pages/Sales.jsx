@@ -71,12 +71,13 @@ export default function Sales() {
     setIsSubmitting(true);
     setError('');
     setSuccess('');
-    const data = { paymentMethod, items: cart };
+    // Reuse this key when queuing a failed request so a lost response cannot duplicate the sale.
+    const idempotencyKey = crypto.randomUUID();
+    const data = { paymentMethod, items: cart, syncId: idempotencyKey };
     const saveLocally = async () => {
-      const idempotencyKey = crypto.randomUUID();
       await addOfflineSale({
         idempotencyKey,
-        entityId: crypto.randomUUID(),
+        entityId: idempotencyKey,
         data,
         status: 'pending',
         createdAt: new Date().toISOString(),
