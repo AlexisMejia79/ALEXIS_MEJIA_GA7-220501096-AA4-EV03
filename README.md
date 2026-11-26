@@ -51,6 +51,14 @@ npm.cmd run lint
 npm.cmd run build
 ```
 
+## Despliegue gratuito en Render
+
+El archivo `render.yaml` configura el frontend como sitio estático gratuito. Al crear un **Blueprint** desde este repositorio, Render solicita `VITE_API_URL`; asígnale la URL HTTPS de la API más `/api` (por ejemplo, `https://<api>.onrender.com/api`). Las rutas de React se reescriben a `index.html`.
+
+El backend está en el repositorio AA5_EV03 y se despliega como un servicio web gratuito independiente. Este plan se suspende tras 15 minutos sin tráfico y puede tardar cerca de un minuto en volver; no es una opción de disponibilidad continua para producción. La API y la base de datos deben estar en servicios separados.
+
+Para evitar cargos, conserva los planes gratuitos, no añadas un método de pago y revisa los límites antes de aprovisionar servicios externos. La URL pública solo existe después de conectar el repositorio e iniciar el despliegue en una cuenta de Render.
+
 Para revisar la compilación local:
 
 ```powershell
